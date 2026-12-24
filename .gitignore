@@ -1,1 +1,4 @@
-.o
+*.o
+src/cli_decode
+__pycache__/
+.pytest_cache/
