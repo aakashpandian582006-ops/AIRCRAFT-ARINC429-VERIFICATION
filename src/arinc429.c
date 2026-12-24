@@ -1,4 +1,5 @@
 #include "arinc429.h"
+#include <stddef.h>
 
 uint32_t arinc429_popcount32(uint32_t word) {
     uint32_t count = 0U;
