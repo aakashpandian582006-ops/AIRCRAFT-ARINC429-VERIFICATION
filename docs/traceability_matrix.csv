@@ -1,0 +1,7 @@
+req_id,requirement_summary,test_case_ids,verification_method,status
+REQ-001,Extract 8-bit Label (bits 1-8),TC-001,Automated pytest,PASS
+REQ-002,Extract 2-bit SDI (bits 9-10),TC-002,Automated pytest,PASS
+REQ-003,Extract 19-bit Data (bits 11-29),TC-003,Automated pytest,PASS
+REQ-004,Extract 2-bit SSM (bits 30-31),TC-004,Automated pytest,PASS
+REQ-005,Odd-parity check & fault detection,TC-005/TC-006,Automated pytest,PASS
+REQ-006,Invalid input & error handling,TC-007,Automated pytest,PASS

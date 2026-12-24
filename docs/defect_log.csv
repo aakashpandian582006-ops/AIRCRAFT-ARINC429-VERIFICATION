@@ -1,0 +1,2 @@
+defect_id,commit_detected,commit_fixed,severity,description,root_cause,resolution
+DEF-001,e4a7c34,27bd35f,Medium,clang -Werror failed on undeclared NULL,Missing stddef.h,Added #include <stddef.h>
