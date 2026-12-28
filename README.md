@@ -1,49 +1,113 @@
-<div align="center">
+# ✈️ `AIRCRAFT-ARINC429-VERIFICATION`
 
-<!-- Animated Steel-Blue Header (Calm Aerospace Precision) -->
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=26&duration=2800&pause=1000&color=38BDF8&background=0D111700&center=true&vCenter=true&width=820&lines=AIRCRAFT+ARINC+429+VERIFICATION+BENCH;Deterministic+C11+Decoder+%E2%80%A2+Independent+Python+Oracle;Traceable+V%26V+%E2%80%A2+Sanitizers+%E2%80%A2+CI+Evidence" alt="Header" />
+> **Safety-Minded Software Verification Bench for 32-Bit ARINC 429 Word Decoding**  
+> *Hardened C11 Decoder • Independent Python Differential Oracle • Auditable V&V Artifacts*
 
-<p>
-  <img src="https://img.shields.io/badge/RELEASE-v1.1.0-10B981?style=for-the-badge&logo=git&logoColor=white&labelColor=0F172A" alt="Release v1.1.0" />
-  <img src="https://img.shields.io/badge/C11-STRICT%20(-Werror)-0284C7?style=for-the-badge&logo=c&logoColor=white&labelColor=0F172A" alt="C11" />
-  <img src="https://img.shields.io/badge/ORACLE-PYTHON%20DIFF-0369A1?style=for-the-badge&logo=python&logoColor=white&labelColor=0F172A" alt="Python Oracle" />
-  <img src="https://img.shields.io/badge/SANITIZERS-ASan%20%7C%20UBSan-334155?style=for-the-badge&labelColor=0F172A" alt="ASan UBSan" />
-  <img src="https://img.shields.io/badge/COVERAGE-llvm--cov-0F766E?style=for-the-badge&labelColor=0F172A" alt="llvm-cov" />
-</p>
+[![Release](https://img.shields.io/badge/release-v1.1.0-0f766e?style=for-the-badge)](.)
+[![Oracle](https://img.shields.io/badge/oracle-pytest%20%7C%2021%20passed-1e3a8a?style=for-the-badge)](.)
+[![Sanitizers](https://img.shields.io/badge/sanitizers-ASan%20%7C%20UBSan-334155?style=for-the-badge)](.)
+[![Coverage](https://img.shields.io/badge/coverage-llvm--cov-475569?style=for-the-badge)](.)
+[![Standard](https://img.shields.io/badge/standard-C11%20%7C%20-Werror-0f172a?style=for-the-badge)](.)
 
-<!-- Optional: Add assets/hud-banner.jpg to repo first, then uncomment -->
-<!-- <img src="assets/hud-banner.jpg" alt="Cockpit HUD Reference" width="100%" /> -->
-
-</div>
-
-signaling, and **not** formally certified to DO-178C. Host-vs-wire bit-ordering assumptions are explicitly documented in [`docs/interface_specification.md`](docs/interface_specification.md).
+> **Scope & Engineering Boundaries:** Software-only verification bench for educational and portfolio demonstration. **Not** connected to live aircraft hardware, **not** carrying physical ARINC 429 electrical bus signaling, and **not** formally certified to DO-178C. Host-vs-wire bit-ordering assumptions are documented in [`docs/interface_specification.md`](docs/interface_specification.md).
 
 ---
 
-## ✈️ Executive Summary (For Engineering Managers)
+## 🎯 Executive Summary (For Engineering Managers)
 
-**AIRCRAFT-ARINC429-VERIFICATION** demonstrates how safety-minded software verification works in practice: isolating a hardened **C11 32-bit ARINC 429 word decoder** behind strict compiler gates, validating it against an **independent Python differential oracle**, and preserving **end-to-end auditability** across commits, defects, and CI runs.
+`AIRCRAFT-ARINC429-VERIFICATION` demonstrates how avionics-style **Verification & Validation (V&V)** operates beyond *"it compiles on my laptop"*:
 
-Rather than relying on "it compiles on my laptop," every release (`v1.0.0` → `v1.1.0`) ties requirements directly to test IDs, sanitizer checks, coverage artifacts, and closed defect records.
+* **Fail-Closed Decoder Gate:** Isolates a hardened **C11 32-bit ARINC 429 decoder** behind strict compiler warnings (`-Werror`) and sanitizer instrumentation (ASan/UBSan).
+* **Independent Cross-Checking:** Validates C11 outputs against an independent **Python `pytest` differential oracle** (currently **21/21 passing**).
+* **Change-Control Traceability:** Links requirements (`REQ-001`–`REQ-006`) to test IDs (`TC-001`–`TC-007`), CI evidence (`reports/junit.xml`), and closed defect records (`DEF-001`).
 
 ---
 
 ## 🧭 End-to-End Verification Architecture
 
 ```text
-  [ 32-bit ARINC 429 Input Word ]
-                 │
-       ┌─────────┴─────────┐
-       ▼                   ▼
-┌─────────────┐     ┌─────────────────────────┐
-│ C11 Decoder │     │ Independent Python      │
-│ • -Werror   │     │ Oracle (pytest)         │
-│ • ASan/UBSan│     │ • Differential checks   │
-└──────┬──────┘     │ • Fault injection       │
-       │            └────────────┬────────────┘
-       └─────────┬─────────────────┘
-                 ▼
-  [ Exact Field & Parity Comparison ]
-                 │
-                 ▼
-  [ Audit Trail: JUnit XML • llvm-cov • Traceability CSV • Defect Log ]
+┌────────────────────────┐
+│ 32-bit ARINC 429 Input │
+└───────────┬────────────┘
+            │
+     ┌──────┴──────┐
+     ▼             ▼
+┌─────────┐   ┌───────────────────────┐
+│ C11     │   │ Python Differential   │
+│ Decoder │   │ Oracle (pytest)       │
+│ •-Werror│   │ • Field & parity diff │
+│ •ASan/  │   │ • Fault injection     │
+│  UBSan  │   └───────────┬───────────┘
+└────┬────┘               │
+     └─────────┬──────────┘
+               ▼
+┌──────────────────────────────┐
+│ Exact Field & Parity Check   │
+└──────────────┬───────────────┘
+               ▼
+┌────────────────────────────────────────────────┐
+│ Audit Trail: JUnit XML • llvm-cov • CSV Logs   │
+└────────────────────────────────────────────────┘
+```
+
+---
+
+## 📋 Requirements Traceability Snapshot
+
+| Req ID | Verification Scope | Method | Test IDs | Status | Evidence |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `REQ-001` | 8-bit Label extraction (bits 1–8) | Unit + Differential Oracle (`pytest`) | `TC-001` | `VERIFIED` | `reports/junit.xml` |
+| `REQ-002` | 2-bit SDI extraction (bits 9–10) | Unit + Differential Oracle (`pytest`) | `TC-002` | `VERIFIED` | `reports/junit.xml` |
+| `REQ-003` | 19-bit Data extraction (bits 11–29) | Unit + Differential Oracle (`pytest`) | `TC-003` | `VERIFIED` | `reports/junit.xml` |
+| `REQ-004` | 2-bit SSM extraction (bits 30–31) | Unit + Differential Oracle (`pytest`) | `TC-004` | `VERIFIED` | `reports/junit.xml` |
+| `REQ-005` | Odd-parity check & fault detection | Unit + Fault Injection (`pytest`) | `TC-005`, `TC-006` | `VERIFIED` | `reports/junit.xml` |
+| `REQ-006` | Invalid input & error handling | Unit + Sanitizer (ASan/UBSan) | `TC-007` | `VERIFIED` | `reports/junit.xml` |
+
+Full matrix: [`docs/traceability_matrix.csv`](docs/traceability_matrix.csv)
+
+---
+
+## 🛠️ Defect & Change-Control Log
+
+| Defect ID | Commits | Severity | Summary | Root Cause & Fix | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `DEF-001` | `e4a7c34` → `27bd35f` | Medium | `clang -Werror` failed on undeclared `NULL` | Added `#include <stddef.h>`; re-verified under `TC-007` / CI build | `CLOSED` |
+
+Full log: [`docs/defect_log.csv`](docs/defect_log.csv)
+
+---
+
+## 📂 Repository Structure
+
+```text
+AIRCRAFT-ARINC429-VERIFICATION/
+├── .github/                  # CI verification gates
+├── assets/                   # Reserved for verified diagrams/media
+├── docs/
+│   ├── interface_specification.md
+│   ├── requirements.md
+│   ├── traceability_matrix.csv
+│   └── defect_log.csv
+├── reports/                  # JUnit XML & verification artifacts
+├── scripts/                  # Build & runner helpers
+├── src/                      # Hardened C11 decoder implementation
+└── tests/                    # Differential & fault-injection pytest suite
+```
+
+---
+
+## 🚀 Local Verification & Reproduction
+
+```bash
+source .venv/bin/activate
+pytest -q
+```
+
+<details>
+<summary>Inspect CSV evidence directly in terminal</summary>
+
+```bash
+cat docs/traceability_matrix.csv
+cat docs/defect_log.csv
+```
+</details>
