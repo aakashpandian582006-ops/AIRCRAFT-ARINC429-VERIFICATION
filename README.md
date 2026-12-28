@@ -16,13 +16,13 @@
 
 </div>
 
-> ℹ️ **Scope & Engineering Boundaries:** Software-only educational verification bench. **Not** connected to aircraft hardware, **no** physical ARINC 429 electrical bus signaling, and **not** formally certified to DO-178C. Host-vs-wire bit-ordering assumptions are explicitly documented in [`docs/interface_specification.md`](docs/interface_specification.md).
+signaling, and **not** formally certified to DO-178C. Host-vs-wire bit-ordering assumptions are explicitly documented in [`docs/interface_specification.md`](docs/interface_specification.md).
 
 ---
 
 ## ✈️ Executive Summary (For Engineering Managers)
 
-**`AIRCRAFT-ARINC429-VERIFICATION`** demonstrates how safety-minded software verification works in practice: isolating a hardened **C11 32-bit ARINC 429 word decoder** behind strict compiler gates, validating it against an **independent Python differential oracle**, and preserving **end-to-end auditability** across commits, defects, and CI runs.
+**AIRCRAFT-ARINC429-VERIFICATION** demonstrates how safety-minded software verification works in practice: isolating a hardened **C11 32-bit ARINC 429 word decoder** behind strict compiler gates, validating it against an **independent Python differential oracle**, and preserving **end-to-end auditability** across commits, defects, and CI runs.
 
 Rather than relying on "it compiles on my laptop," every release (`v1.0.0` → `v1.1.0`) ties requirements directly to test IDs, sanitizer checks, coverage artifacts, and closed defect records.
 
