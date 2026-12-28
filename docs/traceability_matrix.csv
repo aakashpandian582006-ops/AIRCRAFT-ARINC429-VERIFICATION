@@ -1,7 +1,7 @@
-req_id,requirement_summary,test_case_ids,verification_method,status
-REQ-001,Extract 8-bit Label (bits 1-8),TC-001,Automated pytest,PASS
-REQ-002,Extract 2-bit SDI (bits 9-10),TC-002,Automated pytest,PASS
-REQ-003,Extract 19-bit Data (bits 11-29),TC-003,Automated pytest,PASS
-REQ-004,Extract 2-bit SSM (bits 30-31),TC-004,Automated pytest,PASS
-REQ-005,Odd-parity check & fault detection,TC-005/TC-006,Automated pytest,PASS
-REQ-006,Invalid input & error handling,TC-007,Automated pytest,PASS
+req_id,requirement_summary,verification_method,test_case_ids,ci_job,status,evidence_path
+REQ-001,Extract 8-bit Label (bits 1-8),Unit + Differential Oracle (pytest),TC-001,verify,VERIFIED,reports/junit.xml
+REQ-002,Extract 2-bit SDI (bits 9-10),Unit + Differential Oracle (pytest),TC-002,verify,VERIFIED,reports/junit.xml
+REQ-003,Extract 19-bit Data (bits 11-29),Unit + Differential Oracle (pytest),TC-003,verify,VERIFIED,reports/junit.xml
+REQ-004,Extract 2-bit SSM (bits 30-31),Unit + Differential Oracle (pytest),TC-004,verify,VERIFIED,reports/junit.xml
+REQ-005,Odd-parity check & fault detection,Unit + Fault Injection (pytest),TC-005;TC-006,verify,VERIFIED,reports/junit.xml
+REQ-006,Invalid input & error handling,Unit + Sanitizer (ASan/UBSan),TC-007,verify,VERIFIED,reports/junit.xml
