@@ -111,3 +111,17 @@ cat docs/traceability_matrix.csv
 cat docs/defect_log.csv
 ```
 </details>
+---
+
+## 🔬 Verification Gates & CI Discipline
+
+* **Compiler Gate:** Strict C11 builds (`-Werror`) to block warning drift.
+* **Sanitizer Gate:** ASan and UBSan checks on decoder execution.
+* **Differential Oracle:** Independent Python `pytest` suite (21/21 passing).
+* **Audit Trail:** `reports/junit.xml`, `llvm-cov`, and CSV logs in `docs/`.
+
+## 🧩 Specs & Boundaries
+
+* Interface contract: [`docs/interface_specification.md`](docs/interface_specification.md)
+* Requirements baseline: [`docs/requirements.md`](docs/requirements.md)
+* **Boundaries:** Software-only bench (no live ARINC 429 bus/hardware); **not** DO-178C certified or affiliated with Airbus.
