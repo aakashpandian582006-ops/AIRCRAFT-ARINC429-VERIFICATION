@@ -7,7 +7,6 @@
 [![Oracle](https://img.shields.io/badge/oracle-pytest%20%7C%2021%20passed-1e3a8a?style=for-the-badge)](.)
 [![Sanitizers](https://img.shields.io/badge/sanitizers-ASan%20%7C%20UBSan-334155?style=for-the-badge)](.)
 [![Coverage](https://img.shields.io/badge/coverage-llvm--cov-475569?style=for-the-badge)](.)
-[![Standard](https://img.shields.io/badge/standard-C11%20%7C%20-Werror-0f172a?style=for-the-badge)](.)
 
 > **Scope & Engineering Boundaries:** Software-only verification bench for educational and portfolio demonstration. **Not** connected to live aircraft hardware, **not** carrying physical ARINC 429 electrical bus signaling, and **not** formally certified to DO-178C. Host-vs-wire bit-ordering assumptions are documented in [`docs/interface_specification.md`](docs/interface_specification.md).
 
