@@ -3,6 +3,7 @@
 > **Safety-Minded Software Verification Bench for 32-Bit ARINC 429 Word Decoding**  
 > *Hardened C11 Decoder • Independent Python Differential Oracle • Auditable V&V Artifacts*
 
+[![CI](https://github.com/aakashpandian582006-ops/AIRCRAFT-ARINC429-VERIFICATION/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/aakashpandian582006-ops/AIRCRAFT-ARINC429-VERIFICATION/actions/workflows/verify.yml)
 [![Release](https://img.shields.io/badge/release-v1.1.0-0f766e?style=for-the-badge)](.)
 [![Oracle](https://img.shields.io/badge/oracle-pytest%20%7C%2021%20passed-1e3a8a?style=for-the-badge)](.)
 [![Sanitizers](https://img.shields.io/badge/sanitizers-ASan%20%7C%20UBSan-334155?style=for-the-badge)](.)
